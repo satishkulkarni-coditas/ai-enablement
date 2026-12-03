@@ -11,7 +11,7 @@
 
 .EXAMPLE
     .\tools\ai-enablement.ps1 init -Target C:\src\my-project -Stack dotnet-angular
-    .\tools\ai-enablement.ps1 update -Target C:\src\my-project -Version 0.1.0
+    .\tools\ai-enablement.ps1 update -Target C:\src\my-project -Version 0.2.0
     .\tools\ai-enablement.ps1 validate -Target C:\src\my-project
 #>
 [CmdletBinding()]

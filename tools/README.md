@@ -9,7 +9,7 @@ Project onboarding and synchronization script (Windows PowerShell 5.1+ or PowerS
 .\tools\ai-enablement.ps1 init -Target C:\src\my-project -Stack dotnet-angular
 
 # Refresh shared assets (standards, skills) to this repository's version
-.\tools\ai-enablement.ps1 update -Target C:\src\my-project -Version 0.1.0
+.\tools\ai-enablement.ps1 update -Target C:\src\my-project -Version 0.2.0
 
 # Report missing or unfilled context
 .\tools\ai-enablement.ps1 validate -Target C:\src\my-project
