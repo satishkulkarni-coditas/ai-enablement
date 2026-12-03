@@ -1,0 +1,12 @@
+# TODO: replace placeholder handles with real users or teams before enabling branch protection.
+*                              @TODO-practice-lead
+/01-governance/                @TODO-practice-lead @TODO-infosec
+/02-engineering-standards/     @TODO-practice-lead @TODO-senior-dotnet @TODO-senior-angular
+/03-development-workflows/     @TODO-practice-lead @TODO-ai-enablement-architect @TODO-ba-lead @TODO-qa-lead
+/04-templates/                 @TODO-ai-enablement-architect
+/05-skills/                    @TODO-ai-enablement-architect @TODO-senior-dotnet
+/06-reference-projects/        @TODO-senior-dotnet @TODO-senior-angular
+/07-training/                  @TODO-practice-lead
+/08-evaluations/               @TODO-practice-lead
+/09-quality-gates/             @TODO-qa-lead @TODO-devops
+/tools/                        @TODO-devops @TODO-ai-enablement-architect

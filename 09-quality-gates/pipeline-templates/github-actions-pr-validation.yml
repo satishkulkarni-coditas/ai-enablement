@@ -1,0 +1,43 @@
+# Starter template — copy to .github/workflows/pr-validation.yml and adjust.
+name: PR validation
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"   # TODO: match project
+      - run: dotnet restore
+      - run: dotnet build --no-restore -warnaserror
+      - run: dotnet test --no-build --verbosity normal
+      - name: Vulnerable package check
+        run: dotnet list package --vulnerable --include-transitive
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/web   # TODO: Angular app path
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"         # TODO: match project
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --watch=false
+      - run: npm audit --audit-level=high
+
+  # TODO: secret scanning (GitHub Advanced Security or equivalent)
+  # TODO: SonarQube analysis
+  # TODO: Playwright E2E against an ephemeral environment
+  # TODO: AI-assisted review step (approved tool only, read-only permissions)
