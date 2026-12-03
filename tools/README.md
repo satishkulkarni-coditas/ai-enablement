@@ -17,7 +17,7 @@ Project onboarding and synchronization script (Windows PowerShell 5.1+ or PowerS
 
 | Command | Writes | Never touches |
 |---|---|---|
-| `init` | `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.github/pull_request_template.md`, `docs/engineering/*` (only if missing); `.ai-enablement/` (standards, version); skills under `.claude/skills/` and `.github/skills/` | Existing project files |
+| `init` | `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.github/pull_request_template.md`, `docs/engineering/*` (only if missing); `.ai-enablement/` (standards, version); skills under `.claude/skills/` (Claude Code), `.github/skills/` (Copilot) and `.agents/skills/` (Codex) | Existing project files |
 | `update` | `.ai-enablement/standards/`, shared skills, `.ai-enablement/version` | `AGENTS.md`, `docs/engineering/*`, project-specific skills |
 | `validate` | Nothing | — |
 

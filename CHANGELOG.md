@@ -4,6 +4,10 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+- Codex support: `ai-enablement.ps1` installs skills to `.agents/skills/`.
+- `validate` warns when the Codex instruction chain (`AGENTS.md` / `AGENTS.override.md`, root to deepest directory) exceeds the 32 KiB default limit.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

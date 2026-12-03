@@ -36,7 +36,9 @@ $RepoVersion   = (Get-Content -Path (Join-Path $RepoRoot 'VERSION') -Raw).Trim()
 $Templates     = Join-Path $RepoRoot '04-templates'
 $Standards     = Join-Path $RepoRoot '02-engineering-standards'
 $SkillsRoot    = Join-Path $RepoRoot '05-skills'
-$SkillTargets  = @('.claude/skills', '.github/skills')   # validate per tool in 01-governance/approved-tools.md
+# Claude Code: .claude/skills | GitHub Copilot: .github/skills | Codex: .agents/skills
+# Validate per tool in 01-governance/approved-tools.md
+$SkillTargets  = @('.claude/skills', '.github/skills', '.agents/skills')
 $ContextFiles  = @('architecture.md', 'domain-overview.md', 'security.md', 'database.md',
                    'development-guide.md', 'testing-guide.md', 'known-constraints.md')
 
@@ -140,6 +142,32 @@ function Invoke-Validate {
     if (Test-Path -LiteralPath $agents) {
         $lines = @(Get-Content -LiteralPath $agents).Count
         if ($lines -gt 150) { Write-Step 'todo' "AGENTS.md has $lines lines; keep it concise and link to docs"; $problems++ }
+    }
+    # Codex concatenates one instruction file per directory (AGENTS.override.md, else AGENTS.md)
+    # from the repo root down to the working directory and stops at project_doc_max_bytes (32 KiB default).
+    $codexLimit = 32768
+    $exclude = '\\(\.git|node_modules|bin|obj|dist)(\\|$)'
+    $perDir = @{}
+    Get-ChildItem -LiteralPath $Target -Recurse -File -Include 'AGENTS.md', 'AGENTS.override.md' -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -notmatch $exclude } |
+        ForEach-Object {
+            $dir = $_.DirectoryName
+            if (-not $perDir.ContainsKey($dir) -or $_.Name -eq 'AGENTS.override.md') { $perDir[$dir] = $_.Length }
+        }
+    # Every key lies inside the target, so walking up to the drive root sums exactly the chain within it.
+    # (No prefix comparison: $Target may be an 8.3 short path while FullName is the long path.)
+    $worst = 0; $worstDir = $Target
+    foreach ($dir in $perDir.Keys) {
+        $sum = 0; $d = $dir
+        while ($d) {
+            if ($perDir.ContainsKey($d)) { $sum += $perDir[$d] }
+            $d = Split-Path -Parent $d
+        }
+        if ($sum -gt $worst) { $worst = $sum; $worstDir = $dir }
+    }
+    if ($worst -gt $codexLimit) {
+        Write-Step 'todo' ("Codex instruction chain to '{0}' is {1:N0} bytes (> 32 KiB default); Codex will truncate it" -f $worstDir, $worst)
+        $problems++
     }
     $versionFile = Join-Path $Target '.ai-enablement/version'
     if (Test-Path -LiteralPath $versionFile) {

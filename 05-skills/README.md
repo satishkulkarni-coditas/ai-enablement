@@ -48,5 +48,6 @@ Skills capture engineering expertise as reusable, version-controlled capabilitie
 |---|---|
 | Claude Code | `.claude/skills/<skill-name>/` |
 | GitHub Copilot | `.github/skills/<skill-name>/` (TODO: verify for chosen Copilot mode) |
+| Codex | `.agents/skills/<skill-name>/` (scanned from the working directory up to the repo root; verified against Codex docs 2026-12-03) |
 
 See [CONTRIBUTING.md](../CONTRIBUTING.md) for the skill development lifecycle.

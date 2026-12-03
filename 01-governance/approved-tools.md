@@ -31,7 +31,7 @@ Validate which files each tool actually loads in the chosen IDE / agent mode.
 |---|---|---|
 | GitHub Copilot | `.github/copilot-instructions.md`, `AGENTS.md` (agent mode) | TODO |
 | Claude Code | `CLAUDE.md`, `.claude/skills/` | TODO |
-| Codex | `AGENTS.md` | TODO |
+| Codex | `AGENTS.override.md` or `AGENTS.md` (one per directory, root down to working directory, 32 KiB combined by default via `project_doc_max_bytes`); skills in `.agents/skills/` | Docs checked 2026-12-03; TODO: confirm in pilot |
 
 ## Requesting a new tool
 
